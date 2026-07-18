@@ -1,13 +1,11 @@
-import React, { useState, useContext } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { AuthContext } from '../context/AuthContext';
 import '../styles/auth.css';
 
 const Register = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const { login } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -18,15 +16,23 @@ const Register = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, password })
       });
-      const data = await res.json();
+      
+      let data;
+      try {
+        data = await res.json();
+      } catch (parseErr) {
+        throw new Error('Server returned an invalid response. Please try again.');
+      }
+
       if (res.ok) {
         alert('Registration Successful! Please check your email for your 6-digit OTP verification code.');
         navigate(`/verify-otp?email=${encodeURIComponent(email)}`);
       } else {
-        alert(data.message);
+        alert(data.message || 'Registration failed.');
       }
     } catch (error) {
       console.error(error);
+      alert(error.message || 'Connection to the server failed. Please check if the server is running.');
     }
   };
 

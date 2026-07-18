@@ -91,6 +91,39 @@ const VerifyOTP = () => {
           We sent a 6-digit verification code to <strong style={{ color: '#fff' }}>{email}</strong>
         </p>
 
+        {email.toLowerCase().endsWith('@gmail.com') && (
+          <div style={{ textAlign: 'center', margin: '5px 0 15px 0' }}>
+            <a 
+              href="https://mail.google.com" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              style={{
+                display: 'inline-block',
+                textDecoration: 'none',
+                background: 'rgba(239, 68, 68, 0.1)',
+                border: '1px solid rgba(239, 68, 68, 0.25)',
+                color: '#ef4444',
+                padding: '10px 20px',
+                borderRadius: '8px',
+                fontSize: '0.85rem',
+                fontWeight: '600',
+                transition: 'all 0.3s ease',
+                width: '100%',
+                boxSizing: 'border-box',
+                textAlign: 'center'
+              }}
+              onMouseEnter={(e) => {
+                e.target.style.background = 'rgba(239, 68, 68, 0.2)';
+              }}
+              onMouseLeave={(e) => {
+                e.target.style.background = 'rgba(239, 68, 68, 0.1)';
+              }}
+            >
+              ✉️ Open Gmail Inbox
+            </a>
+          </div>
+        )}
+
         {message.text && (
           <div style={{
             color: message.isError ? '#ef4444' : '#10b981',
